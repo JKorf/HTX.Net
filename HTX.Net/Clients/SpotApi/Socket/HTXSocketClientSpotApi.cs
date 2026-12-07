@@ -109,13 +109,13 @@ namespace HTX.Net.Clients.SpotApi
         }
 
         /// <inheritdoc />
-        public async Task<QueryResult<HTXOrderBook>> GetOrderBookWithMergeStepAsync(string symbol, int mergeStep)
+        public async Task<QueryResult<HTXOrderBook>> GetOrderBookWithMergeStepAsync(string symbol, int mergeStep, CancellationToken ct = default)
         {
             symbol = symbol.ToLowerInvariant();
             mergeStep.ValidateIntBetween(nameof(mergeStep), 0, 5);
 
             var query = new HTXQuery<HTXOrderBook>(this, $"market.{symbol}.depth.step{mergeStep}", false);
-            var result = await QueryAsync(BaseAddress.AppendPath("ws"), query).ConfigureAwait(false);
+            var result = await QueryAsync(BaseAddress.AppendPath("ws"), query, ct).ConfigureAwait(false);
             if (!result.Success)
                 return QueryResult.Fail<HTXOrderBook>(result);
 
@@ -126,13 +126,13 @@ namespace HTX.Net.Clients.SpotApi
         }
 
         /// <inheritdoc />
-        public async Task<QueryResult<HTXIncementalOrderBook>> GetOrderBookAsync(string symbol, int levels)
+        public async Task<QueryResult<HTXIncementalOrderBook>> GetOrderBookAsync(string symbol, int levels, CancellationToken ct = default)
         {
             symbol = symbol.ToLowerInvariant();
             levels.ValidateIntValues(nameof(levels), 5, 20, 150, 400);
 
             var query = new HTXQuery<HTXIncementalOrderBook>(this, $"market.{symbol}.mbp.{levels}", false);
-            var result = await QueryAsync(BaseAddress.AppendPath("feed"), query).ConfigureAwait(false);
+            var result = await QueryAsync(BaseAddress.AppendPath("feed"), query, ct).ConfigureAwait(false);
             if (!result.Success)
                 return QueryResult.Fail<HTXIncementalOrderBook>(result);
 

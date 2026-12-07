@@ -21,15 +21,26 @@ namespace HTX.Net.Clients.SpotApi
             if (validationError != null)
                 return HttpResult.Fail<SharedOrderBook>(Exchange, validationError);
 
-            var result = await _api.ExchangeData.GetOrderBookAsync(
-                request.Symbol!.GetSymbol(FormatSymbol),
-                0,
-                limit: request.Limit,
-                ct: ct).ConfigureAwait(false);
-            if (!result.Success)
-                return HttpResult.Fail<SharedOrderBook>(result);
-
-            return HttpResult.Ok(result, new SharedOrderBook(SharedQuantityType.BaseAsset, result.Data.Version, result.Data.Asks, result.Data.Bids));
+            if (request.Limit != null)
+            {
+                var result = await _api.ExchangeData.GetOrderBookAsync(
+                    request.Symbol!.GetSymbol(FormatSymbol),
+                    0,
+                    limit: request.Limit ?? 20,
+                    ct: ct).ConfigureAwait(false);
+                if (!result.Success)
+                    return HttpResult.Fail<SharedOrderBook>(result);
+                return HttpResult.Ok(result, new SharedOrderBook(SharedQuantityType.BaseAsset, result.Data.Version, result.Data.Asks, result.Data.Bids));
+            }
+            else
+            {
+                var result = await _api.ExchangeData.GetFullOrderBookAsync(
+                    request.Symbol!.GetSymbol(FormatSymbol),
+                    ct: ct).ConfigureAwait(false);
+                if (!result.Success)
+                    return HttpResult.Fail<SharedOrderBook>(result);
+                return HttpResult.Ok(result, new SharedOrderBook(SharedQuantityType.BaseAsset, result.Data.Version, result.Data.Asks, result.Data.Bids));
+            }
         }
 
         #endregion

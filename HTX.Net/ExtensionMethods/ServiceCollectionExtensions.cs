@@ -1,5 +1,6 @@
 using CryptoExchange.Net.Clients;
 using CryptoExchange.Net.Interfaces.Clients;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
 using HTX.Net;
 using HTX.Net.Clients;
@@ -70,6 +71,7 @@ namespace Microsoft.Extensions.DependencyInjection
             }).SetHandlerLifetime(Timeout.InfiniteTimeSpan);
             services.Add(new ServiceDescriptor(typeof(IHTXSocketClient), x => { return new HTXSocketClient(x.GetRequiredService<IOptions<HTXSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
+            services.AddTransient<IClientOrderBookFactory, HTXClientOrderBookFactory>();
             services.AddTransient<IHTXOrderBookFactory, HTXOrderBookFactory>();
             services.AddTransient<IHTXTrackerFactory, HTXTrackerFactory>();
             services.AddTransient<ITrackerFactory, HTXTrackerFactory>();

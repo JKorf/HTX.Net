@@ -32,7 +32,8 @@ namespace HTX.Net.Interfaces.Clients.UsdtFuturesApi
         ISubscribeBalancesSocket,
         ISubscribeFuturesOrdersSocket,
         ISubscribeUserTradesSocket,
-        ISubscribePositionsSocket
+        ISubscribePositionsSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }

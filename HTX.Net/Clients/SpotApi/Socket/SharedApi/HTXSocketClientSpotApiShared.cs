@@ -40,7 +40,9 @@ namespace HTX.Net.Clients.SpotApi
                 SubscribeSpotOrderOptions,
                 SubscribeUserTradeOptions,
                 PlaceSpotOrderOptions,
-                CancelSpotOrderOptions
+                CancelSpotOrderOptions,
+                SubscribeIncrementalOrderBookOptions,
+                GetOrderBookOptions
                 );
         }
 

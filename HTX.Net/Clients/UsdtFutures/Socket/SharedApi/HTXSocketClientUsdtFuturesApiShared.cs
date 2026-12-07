@@ -37,7 +37,8 @@ namespace HTX.Net.Clients.UsdtFutures
                 SubscribeBalanceOptions,
                 SubscribeFuturesOrderOptions,
                 SubscribeUserTradeOptions,
-                SubscribePositionOptions
+                SubscribePositionOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

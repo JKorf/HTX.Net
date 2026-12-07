@@ -65,8 +65,9 @@ namespace HTX.Net.Interfaces.Clients.SpotApi
         /// </summary>
         /// <param name="symbol">The symbol to get the data for, for example `ETHUSDT`</param>
         /// <param name="mergeStep">The way the results will be merged together</param>
+        /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns></returns>
-        Task<QueryResult<HTXOrderBook>> GetOrderBookWithMergeStepAsync(string symbol, int mergeStep);
+        Task<QueryResult<HTXOrderBook>> GetOrderBookWithMergeStepAsync(string symbol, int mergeStep, CancellationToken ct = default);
 
         /// <summary>
         /// Get the current order book for a symbol
@@ -79,8 +80,9 @@ namespace HTX.Net.Interfaces.Clients.SpotApi
         /// </summary>
         /// <param name="symbol">The symbol to get the data for, for example `ETHUSDT`</param>
         /// <param name="levels">The amount of rows. 5, 20, 150 or 400</param>
+        /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns></returns>
-        Task<QueryResult<HTXIncementalOrderBook>> GetOrderBookAsync(string symbol, int levels);
+        Task<QueryResult<HTXIncementalOrderBook>> GetOrderBookAsync(string symbol, int levels, CancellationToken ct = default);
 
         /// <summary>
         /// Subscribes to order book updates for a symbol

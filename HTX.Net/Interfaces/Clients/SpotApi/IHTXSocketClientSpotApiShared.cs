@@ -35,7 +35,9 @@ namespace HTX.Net.Interfaces.Clients.SpotApi
         ISubscribeSpotOrdersSocket,
         ISubscribeUserTradesSocket,
         IPlaceSpotOrderSocket,
-        ICancelSpotOrderSocket
+        ICancelSpotOrderSocket,
+        ISubscribeIncrementalOrderBookSocket,
+        IGetOrderBookSocket
     {
     }
 }
