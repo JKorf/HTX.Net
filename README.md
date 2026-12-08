@@ -244,6 +244,15 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 9.11.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added support for getting full book to Shared REST GetOrderBookAsync implementation
+    * Added CancellationToken parameter to GetOrderBookWithMergeStepAsync and GetOrderBookAsync socket requests
+    * Added Spot Shared API SubscribeIncrementalOrderBookOptions and GetOrderBookOptions to socket client
+    * Added Futures Shared API SubscribeIncrementalOrderBookOptions to socket client
+    * Added HTXClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Fixed Spot GetFullOrderBookAsync request
+
 * Version 9.10.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Fixed websocket message routing for filtered futures user data subscriptions
