@@ -298,7 +298,7 @@ namespace HTX.Net.Clients.SpotApi
                 { "symbol", symbol }
             };
 
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "market/fullMbp ", HTXExchange.RateLimiter.SpotMarketLimit, 1, false,
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "market/fullMbp", HTXExchange.RateLimiter.SpotMarketLimit, 1, false,
                 new SingleLimitGuard(5, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
             var result = await _baseClient.SendTimestampAsync<HTXOrderBook>(request, parameters, ct).ConfigureAwait(false);
             if (!result.Success)
