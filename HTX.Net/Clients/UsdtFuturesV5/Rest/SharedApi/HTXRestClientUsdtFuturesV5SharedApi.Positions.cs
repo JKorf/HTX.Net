@@ -4,6 +4,7 @@ using CryptoExchange.Net;
 using HTX.Net.Enums;
 using HTX.Net.Objects.Models.UsdtMarginSwap;
 using CryptoExchange.Net.Objects.Errors;
+using HTX.Net.Objects.Models.UsdtFuturesV5;
 
 namespace HTX.Net.Clients.UsdtFuturesV5
 {
@@ -35,7 +36,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
                     UnrealizedPnl = x.UnrealizedPnl,
                     AverageOpenPrice = x.OpenAveragePrice,
                     Leverage = x.LeverageRate,
-                    PositionSide = x.PositionSide == FuturesPositionSide.Both ? default : x.PositionSide == FuturesPositionSide.Short ? SharedPositionSide.Short : SharedPositionSide.Long,
+                    PositionSide = ParsePositionSide(x),
                     LiquidationPrice = x.LiquidationPrice,
                     UpdateTime = x.UpdateTime
                 }).ToArray());
@@ -43,5 +44,13 @@ namespace HTX.Net.Clients.UsdtFuturesV5
         }
 
         #endregion
+
+        private SharedPositionSide ParsePositionSide(HTXPositionV5 position)
+        {
+            if (position.PositionSide == FuturesPositionSide.Both)
+                return position.Side == OrderSide.Buy ? SharedPositionSide.Long : SharedPositionSide.Short;
+
+            return position.PositionSide == FuturesPositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short;
+        }
     }
 }
