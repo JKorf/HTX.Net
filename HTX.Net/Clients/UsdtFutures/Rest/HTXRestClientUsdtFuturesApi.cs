@@ -14,7 +14,7 @@ namespace HTX.Net.Clients.UsdtFutures
     /// <inheritdoc />
     internal partial class HTXRestClientUsdtFuturesApi : RestApiClient<HTXEnvironment, HTXAuthenticationProvider, HTXCredentials>, IHTXRestClientUsdtFuturesApi
     {
-        private readonly HTXRestClientUsdtFuturesSharedApi _sharedApi;
+        private readonly Lazy<HTXRestClientUsdtFuturesSharedApi> _sharedApi;
         /// <inheritdoc />
         public new HTXRestOptions ClientOptions => (HTXRestOptions)base.ClientOptions;
 
@@ -47,15 +47,15 @@ namespace HTX.Net.Clients.UsdtFutures
             SubAccount = new HTXRestClientUsdtFuturesApiSubAccount(this);
             Trading = new HTXRestClientUsdtFuturesApiTrading(this);
 
-            _sharedApi = new HTXRestClientUsdtFuturesSharedApi(this);
+            _sharedApi = new(() => new HTXRestClientUsdtFuturesSharedApi(this));
 
         }
         #endregion
 
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(SerializerOptions.WithConverters(HTXExchange._serializerContext));
 
-        public IHTXRestClientUsdtFuturesApiShared SharedClient => _sharedApi;
-        public IHTXRestClientUsdtFuturesSharedApi SharedApi => _sharedApi;
+        public IHTXRestClientUsdtFuturesApiShared SharedClient => _sharedApi.Value;
+        public IHTXRestClientUsdtFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

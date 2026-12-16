@@ -14,7 +14,7 @@ namespace HTX.Net.Clients.SpotApi
     /// <inheritdoc />
     internal partial class HTXRestClientSpotApi : RestApiClient<HTXEnvironment, HTXAuthenticationProvider, HTXCredentials>, IHTXRestClientSpotApi
     {
-        private readonly HTXRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<HTXRestClientSpotSharedApi> _sharedApi;
         /// <inheritdoc />
         public new HTXRestOptions ClientOptions => (HTXRestOptions)base.ClientOptions;
 
@@ -50,7 +50,7 @@ namespace HTX.Net.Clients.SpotApi
             Margin = new HTXRestClientSpotApiMargin(this);
             Trading = new HTXRestClientSpotApiTrading(this);
 
-            _sharedApi = new HTXRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new HTXRestClientSpotSharedApi(this));
         }
         #endregion
 
@@ -125,7 +125,7 @@ namespace HTX.Net.Clients.SpotApi
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync()
             => ExchangeData.GetServerTimeAsync();
 
-        public IHTXRestClientSpotApiShared SharedClient => _sharedApi;
-        public IHTXRestClientSpotSharedApi SharedApi => _sharedApi;
+        public IHTXRestClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IHTXRestClientSpotSharedApi SharedApi => _sharedApi.Value;
     }
 }
