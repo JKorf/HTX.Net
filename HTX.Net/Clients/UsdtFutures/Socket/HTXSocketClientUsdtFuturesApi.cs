@@ -23,7 +23,7 @@ namespace HTX.Net.Clients.UsdtFutures
     /// <inheritdoc />
     internal partial class HTXSocketClientUsdtFuturesApi : SocketApiClient<HTXEnvironment, HTXAuthenticationProvider, HTXCredentials>, IHTXSocketClientUsdtFuturesApi
     {
-        private readonly HTXSocketClientUsdtFuturesSharedApi _sharedApi;
+        private readonly Lazy<HTXSocketClientUsdtFuturesSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => HTXErrors.FuturesMapping;
 
@@ -39,7 +39,7 @@ namespace HTX.Net.Clients.UsdtFutures
 
             RateLimiter = HTXExchange.RateLimiter.UsdtConnection;
 
-            _sharedApi = new HTXSocketClientUsdtFuturesSharedApi(this);
+            _sharedApi = new(() => new HTXSocketClientUsdtFuturesSharedApi(this));
         }
 
         #endregion
@@ -48,8 +48,8 @@ namespace HTX.Net.Clients.UsdtFutures
 
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new HTXSocketUsdtFuturesMessageHandler();
 
-        public IHTXSocketClientUsdtFuturesApiShared SharedClient => _sharedApi;
-        public IHTXSocketClientUsdtFuturesSharedApi SharedApi => _sharedApi;
+        public IHTXSocketClientUsdtFuturesApiShared SharedClient => _sharedApi.Value;
+        public IHTXSocketClientUsdtFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

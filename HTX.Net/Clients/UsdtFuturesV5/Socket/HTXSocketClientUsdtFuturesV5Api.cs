@@ -22,7 +22,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
     /// <inheritdoc />
     internal partial class HTXSocketClientUsdtFuturesV5Api : SocketApiClient<HTXEnvironment, HTXAuthenticationProvider, HTXCredentials>, IHTXSocketClientUsdtFuturesV5Api
     {
-        private readonly HTXSocketClientUsdtFuturesV5SharedApi _sharedApi;
+        private readonly Lazy<HTXSocketClientUsdtFuturesV5SharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => HTXErrors.FuturesMapping;
 
@@ -36,7 +36,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
             AddSystemSubscription(new HTXCloseSubscription(_logger));
 
             RateLimiter = HTXExchange.RateLimiter.UsdtConnection;
-            _sharedApi = new HTXSocketClientUsdtFuturesV5SharedApi(this);
+            _sharedApi = new(() => new HTXSocketClientUsdtFuturesV5SharedApi(this));
         }
 
         #endregion
@@ -49,7 +49,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
                 => HTXExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverTime);
 
-        public IHTXSocketClientUsdtFuturesV5SharedApi SharedApi => _sharedApi;
+        public IHTXSocketClientUsdtFuturesV5SharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override ReadOnlySpan<byte> PreprocessStreamMessage(SocketConnection connection, WebSocketMessageType type, ReadOnlySpan<byte> data)

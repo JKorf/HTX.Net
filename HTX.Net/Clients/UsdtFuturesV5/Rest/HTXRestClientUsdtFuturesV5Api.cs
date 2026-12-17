@@ -15,7 +15,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
     /// <inheritdoc />
     internal partial class HTXRestClientUsdtFuturesV5Api : RestApiClient<HTXEnvironment, HTXAuthenticationProvider, HTXCredentials>, IHTXRestClientUsdtFuturesV5Api
     {
-        private readonly HTXRestClientUsdtFuturesV5SharedApi _sharedApi;
+        private readonly Lazy<HTXRestClientUsdtFuturesV5SharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new HTXRestOptions ClientOptions => (HTXRestOptions)base.ClientOptions;
@@ -46,7 +46,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
             ExchangeData = new HTXRestClientUsdtFuturesV5ApiExchangeData(this);
             Trading = new HTXRestClientUsdtFuturesV5ApiTrading(this);
 
-            _sharedApi = new HTXRestClientUsdtFuturesV5SharedApi(this);
+            _sharedApi = new(() => new HTXRestClientUsdtFuturesV5SharedApi(this));
         }
         #endregion
 
@@ -74,7 +74,7 @@ namespace HTX.Net.Clients.UsdtFuturesV5
 
         /// <inheritdoc />
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync() => throw new NotImplementedException();
-        public IHTXRestClientUsdtFuturesV5SharedApi SharedApi => _sharedApi;
+        public IHTXRestClientUsdtFuturesV5SharedApi SharedApi => _sharedApi.Value;
 
     }
 }

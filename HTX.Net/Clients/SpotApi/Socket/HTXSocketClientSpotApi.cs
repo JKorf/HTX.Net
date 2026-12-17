@@ -25,7 +25,7 @@ namespace HTX.Net.Clients.SpotApi
     /// <inheritdoc />
     internal partial class HTXSocketClientSpotApi : SocketApiClient<HTXEnvironment, HTXAuthenticationProvider, HTXCredentials>, IHTXSocketClientSpotApi
     {
-        private readonly HTXSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<HTXSocketClientSpotSharedApi> _sharedApi;
         protected override ErrorMapping ErrorMapping => HTXErrors.SpotMapping;
 
         /// <inheritdoc />
@@ -44,7 +44,7 @@ namespace HTX.Net.Clients.SpotApi
 
             SetDedicatedConnection(options.Environment.SocketBaseAddress.AppendPath("ws/trade"), true);
 
-            _sharedApi = new HTXSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new HTXSocketClientSpotSharedApi(this));
         }
 
         #endregion
@@ -53,8 +53,8 @@ namespace HTX.Net.Clients.SpotApi
 
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new HTXSocketSpotMessageHandler();
 
-        public IHTXSocketClientSpotApiShared SharedClient => _sharedApi;
-        public IHTXSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IHTXSocketClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IHTXSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
