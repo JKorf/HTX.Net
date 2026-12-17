@@ -110,5 +110,17 @@ namespace HTX.Net.Objects.Models.UsdtMarginSwap
         /// </summary>
         [JsonPropertyName("enable_rpi")]
         public bool EnableRpi { get; set; }
+
+        /// <summary>
+        /// ["<c>volume_precision</c>"] Volume precision
+        /// </summary>
+        [JsonPropertyName("volume_precision")]
+        public decimal? VolumePrecision { get; set; }
+
+        /// <summary>
+        /// ["<c>min_order_volume</c>"] Min order volume
+        /// </summary>
+        [JsonPropertyName("min_order_volume")]
+        public decimal? MinOrderVolume { get; set; }
     }
 }
