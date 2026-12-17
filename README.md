@@ -244,6 +244,12 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 9.12.0 - 17 Dec 2026
+    * Updated CryptoExchange.Net to v13.9.0
+    * Updated Shared API implementations to Lazy to reduce overhead when not used
+    * Added VolumePrecision and MinOrderVolume to HTXContractInfo model
+    * Fixed Shared API GetPositionsAsync PositionSide mapping
+
 * Version 9.11.0 - 08 Dec 2026
     * Updated CryptoExchange.Net to v13.6.0
     * Added support for getting full book to Shared REST GetOrderBookAsync implementation
