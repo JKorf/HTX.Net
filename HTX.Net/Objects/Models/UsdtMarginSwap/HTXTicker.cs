@@ -63,6 +63,6 @@ namespace HTX.Net.Objects.Models.UsdtMarginSwap
         /// ["<c>number_of</c>"] Number of buys and sells in last 24h
         /// </summary>
         [JsonPropertyName("number_of")]
-        public long? Trades { get; set; }
+        public decimal? TradedContracts { get; set; }
     }
 }
